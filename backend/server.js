@@ -12,7 +12,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.get('/', (req, res) => {
-    res.send('Hello World!');
+  res.send('API is running!');
 });
 app.use("/api/user",userRouter);
 app.use("/api/task",taskRouter);
