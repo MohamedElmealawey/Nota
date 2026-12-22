@@ -7,7 +7,7 @@ const app = express();
 const cors=require("cors");
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: "https://nota-frontend-one.vercel.app",
   credentials: true,
 }));
 
