@@ -15,6 +15,9 @@ const Login = () => {
   const handleLogin = async(e) => {
     e.preventDefault();
     await login({email,password,rememberMe});
+    setEmail("");
+    setPassword("");
+    setRememberMe(false);
   }
   
   return (
