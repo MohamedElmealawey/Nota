@@ -17,20 +17,6 @@ const Completed = () => {
             <span className='bg-[#FFFFFF] cursor-pointer rounded-lg px-[12px] py-[4px] text-[12px] font-medium text-[#4B5563]'>Clear history</span>
           </div>
         </div>
-        <div className="flex items-center justify-between mt-3 p-[18px] bg-[#FFFFFF] rounded-xl">
-          <div className="flex flex-col gap-2">
-            <p className='text-[12px] font-medium text-[#4B5563]'>Finished This Week</p>
-            <span className='text-[28px] font-bold text-[#4F46E5]'>{completedTasks.length}</span>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className='text-[12px] font-medium text-[#4B5563]'>Current Streak</p>
-            <span className='text-[28px] font-bold text-[#111827]'>6 days</span>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className='text-[12px] font-medium text-[#4B5563]'>Top Category</p>
-            <span className='text-[28px] font-bold text-[#111827]'>Work & Study</span>
-          </div>
-        </div>
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">

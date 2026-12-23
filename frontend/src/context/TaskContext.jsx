@@ -11,6 +11,7 @@ const TaskContextProvider=({children})=>{
     const [isLoading,setIsLoading]=useState(false);
     const [searchVal, setSearchVal] = useState("");
     const [status,setStatus]=useState("add");
+    const [editingTask, setEditingTask] = useState(null);
 
     const visibleTasks = searchVal.trim()
     ? tasks.filter((task) =>
@@ -87,31 +88,43 @@ const TaskContextProvider=({children})=>{
         }
     };
 
-    const updateTask=async({id,title, priority, category})=>{
-        setStatus("update");
-        try{
-            const {data}=await axios.post(`${URL}/task/update/${id}`,{
-            title, priority, category  
-            },{headers: { Authorization: `Bearer ${token}` }});
+    const startEdit = (task) => {
+  setEditingTask(task);
+  setStatus("update");
+    };
 
-            if(data.success){
-                toast.success(data.message);
-                getUserTasks();
-            }else{
-                toast.error(data.message);
-            }
-        }catch(error){
-            console.log(error.message);
-        }finally{
-            setStatus("add")
+    const cancelEdit = () => {
+  setEditingTask(null);
+  setStatus("add");
+    };
+
+    const updateTask = async ({ id, title, priority, category }) => {
+    try {
+        const { data } = await axios.post(
+        `${URL}/task/update/${id}`,
+        { title, priority, category },
+        { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (!data.success) {
+        toast.error(data.message);
+        return false;
         }
+
+        toast.success(data.message);
+        await getUserTasks();
+        return true;
+    } catch (error) {
+        toast.error(error.response?.data?.message || error.message);
+        return false;
     }
+    };
 
     useEffect(() => {
         if (token) getUserTasks();
     }, [token]);
     return(
-        <TaskContext.Provider value={{status,addTask,updateTask,isLoading,tasks:visibleTasks,setSearchVal,searchVal,updateTaskStatus,deleteTask}}>
+        <TaskContext.Provider value={{status,startEdit,cancelEdit,addTask,updateTask,isLoading,tasks:visibleTasks,setSearchVal,searchVal,updateTaskStatus,deleteTask}}>
             {children}
         </TaskContext.Provider>
     )

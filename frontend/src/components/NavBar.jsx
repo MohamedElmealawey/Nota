@@ -3,7 +3,7 @@ import { IoSearchSharp } from "react-icons/io5";
 import { FaRegMoon, FaRegSun } from "react-icons/fa";
 import Avatar from "../assets/images.jpg";
 import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { TaskContext } from "../context/TaskContext";
 
 const NavBar = () => {
@@ -43,7 +43,7 @@ const NavBar = () => {
 
           {menuOpen && (
             <div className="absolute right-0 mt-2 w-[180px] bg-white rounded-lg shadow p-3 flex flex-col gap-2 z-10">
-              <span className="text-sm font-medium">{JSON.parse(user)?.fullName || "User"}</span>
+              <Link to={`/profile/${user._id}`} className="text-sm font-medium">{JSON.parse(user)?.fullName || "User"}</Link>
               <button onClick={logout} className="text-left text-sm text-red-500 hover:underline">
                 Logout
               </button>

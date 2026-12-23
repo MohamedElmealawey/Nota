@@ -9,6 +9,8 @@ const Home = () => {
   const {user}=useContext(AuthContext);
   const todayTasks=tasks.filter((task)=>new Date(task.time).toDateString() === new Date().toDateString());
   const completedTasks=todayTasks.filter((task)=>task.completed);
+  const date = new Date();
+  const period = date.getHours() >= 12 ? 'PM' : 'AM';
   
   const percentage = todayTasks.length
   ? Math.round((completedTasks.length / todayTasks.length) * 100)
@@ -17,7 +19,7 @@ const Home = () => {
     <div className='w-full h-full flex flex-col bg-[#E5E7EB] gap-4'>
       <div className="flex flex-col gap-3 w-full">
         <div className="flex flex-col w-full">
-          <h2 className='text-[28px] font-bold text-[#111827]'>Good morning, {JSON.parse(user).fullName}</h2>
+          <h2 className='text-[28px] font-bold text-[#111827]'>{period ==="AM" ? "Good mornning" : "Good evening"}, {JSON.parse(user).fullName}</h2>
           <div className="flex items-center justify-between">
             <p className='text-[14px] text-[#4B5563]'>{
               new Date().toLocaleDateString("en-US", {

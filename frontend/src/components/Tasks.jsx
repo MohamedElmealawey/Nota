@@ -6,7 +6,7 @@ import { TaskContext } from '../context/TaskContext';
 import { IoIosWarning } from "react-icons/io";
 
 const Tasks = ({tasks}) => {
-    const {updateTaskStatus,deleteTask,updateTask}=useContext(TaskContext);
+    const {updateTaskStatus,deleteTask,startEdit}=useContext(TaskContext);
     
     if (tasks.length==0) {
         return (
@@ -50,7 +50,7 @@ const Tasks = ({tasks}) => {
                             {task.priority}
                         </span>
                         <button className="cursor-pointer text-[#4B5563] hover:text-[#4F46E5] ]">
-                            <GoPencil onClick={()=>updateTask(task._id)} className='w-[14px] h-[14px]' />
+                            <GoPencil onClick={()=>startEdit(task)} className='w-[14px] h-[14px]' />
                         </button>
                         <button onClick={()=>deleteTask(task._id)} className="cursor-pointer text-[#4B5563] hover:text-[#DC2626]">
                             <BsTrash className='w-[14px] h-[14px]' />
